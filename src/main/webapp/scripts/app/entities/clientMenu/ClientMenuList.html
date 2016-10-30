@@ -1,0 +1,74 @@
+<div class="container">
+    <div class="portlet-body">
+        <div class="row">
+            <div class="form-group input-left">
+                <div class="col-md-12">
+                    <div class="col-md-5">
+                        <label class="col-md-5 control-label">Select Client</label>
+
+                        <div class="col-md-7">
+                            <select class="form-control" data-ng-model="clientMenuDTO.clientCode"
+                                    data-ng-options="client.clientCode as client.clientCode for client in clientItems"
+                                    data-ng-change="selectByClient(clientMenuDTO.clientCode)">
+                                <option value="">Select</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <button value="Save" class="btn blue" data-ng-disabled="(clientMenuDTO.clientCode == null)" ng-click="save()">Save</button>
+                        <button value="Reset" class="btn default" ng-click="getMenuItems()" data-ng-disabled="(clientMenuDTO.clientCode == null)">Reset</button>
+                        <!--<button value="Reset" class="btn blue" ng-click="downLoad(clientMenuDTO.clientCode)" data-ng-disabled="(clientMenuDTO.clientCode == null)">Download</button>-->
+                        <a class="btn blue" value="Download" href="/ClientMenu.json" download="clientMenu.json" data-ng-disabled="(clientMenuDTO.clientCode == null || downloading)">ClientMenu.json</a>
+                        <a class="btn blue" value="Download" href="/ClientMenu.txt" download="clientMenu.txt" data-ng-disabled="(clientMenuDTO.clientCode == null || downloading)">ClientMenu.txt</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div data-ng-repeat="item in menuItems | orderBy : itemOrder | filter:{parentCode:null} ">
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <span ng-bind="item.name"></span>
+            </div>
+            <div ng-include=" 'scripts/app/entities/clientMenu/ClientMenuDir.tpl.html'"></div>
+        </div>
+        <div data-ng-repeat="item in menuItems | orderBy : itemOrder| filter:{parentCode:item.code} ">
+            <div class="col-md-12">
+                <div class="col-md-3">
+                    <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
+                    <span ng-bind="item.name"></span>
+                </div>
+                <div ng-include=" 'scripts/app/entities/clientMenu/ClientMenuDir.tpl.html'"></div>
+            </div>
+            <div data-ng-repeat="item in menuItems | orderBy : itemOrder| filter:{parentCode:item.code} ">
+                <div class="col-md-12">
+                    <div class="col-md-3">
+                        <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>
+                        <span ng-bind="item.name"></span>
+                    </div>
+                    <div ng-include=" 'scripts/app/entities/clientMenu/ClientMenuDir.tpl.html'"></div>
+                </div>
+                <div data-ng-repeat="item in menuItems | orderBy : itemOrder | filter:{parentCode:item.code} ">
+                    <div class="col-md-12">
+                        <div class="col-md-3">
+                            <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                            <span ng-bind="item.name"></span>
+                        </div>
+                        <div ng-include=" 'scripts/app/entities/clientMenu/ClientMenuDir.tpl.html'"></div>
+                    </div>
+                    <div data-ng-repeat="item in menuItems | orderBy : itemOrder | filter:{parentCode:item.code} ">
+                        <div class="col-md-12">
+                            <div class="col-md-3">
+                                <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                                <span ng-bind="item.name"></span>
+                            </div>
+                            <div ng-include=" 'scripts/app/entities/clientMenu/ClientMenuDir.tpl.html'"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

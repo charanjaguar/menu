@@ -1,0 +1,19 @@
+{
+  "generator-jhipster": {
+    "baseName": "menu",
+    "packageName": "com.jaguar.menu",
+    "packageFolder": "com/jaguar/menu",
+    "authenticationType": "session",
+    "hibernateCache": "ehcache",
+    "clusteredHttpSession": "no",
+    "websocket": "no",
+    "databaseType": "sql",
+    "devDatabaseType": "mysql",
+    "prodDatabaseType": "mysql",
+    "useCompass": false,
+    "buildTool": "maven",
+    "frontendBuilder": "grunt",
+    "javaVersion": "8",
+    "rememberMeKey": "fc844f20ae1828b78ee0fcfc750dc559537fdb6a"
+  }
+}

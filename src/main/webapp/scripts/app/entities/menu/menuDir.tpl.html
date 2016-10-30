@@ -1,0 +1,22 @@
+<!--
+     <div class="col-md-2">
+        <span ng-bind="item.description"></span>
+    </div>
+-->
+    <div class="col-md-2">
+        <span ng-bind="item.code"></span>
+    </div>
+    <div class="col-md-2">
+        <span ng-bind="item.url"></span>
+    </div>
+    <div class="col-md-1">
+        <span ng-bind="item.itemOrder"></span>
+        <span ng-bind="item.modules"></span>
+    </div>
+    <div class="col-md-4">
+        <button class="btn btn-group-sm" ng-click="addRoot(item.code,'add')">Add Child</button>
+        <button class="btn btn-group-sm" ng-disabled="($first)" ng-click="moveUpDown(item.parentCode,item.itemOrder,'up')">up</button>
+        <button class="btn btn-group-sm" ng-disabled="($last)" ng-click="moveUpDown(item.parentCode,item.itemOrder,'down')">Down </button>
+        <button class="btn btn-group-sm" ng-click="addRoot(item.code,'edit')">Edit</button>
+        <button class="btn btn-group-sm" ng-confirm-click="delete(item.code)" ng-confirm-message="Sure you want to delete '{{item.name}}'?" ng-confirm-condition="true">Delete </button>
+    </div>

@@ -1,0 +1,119 @@
+<div class="portlet-body form">
+    <form role="form" id='form_sample2' novalidate="novalidate">
+        <div class="form-body">
+
+            <div class="row">
+                <div class="form-group input-lg">
+                    <div class="col-md-12">
+                        <!--<div class="col-md-8">-->
+                            <label class="col-md-2 control-label">Code</label>
+
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" data-ng-model="menuObj.code" upper-case maxlength="20">
+                            </div>
+                            <label class="col-md-2 control-label">Url</label>
+
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" data-ng-model="menuObj.url" maxlength="100">
+                            </div>
+                        <!--</div>-->
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group input-lg">
+                    <div class="col-md-12">
+                        <div data-ng-if="!(functionality == 'add' && menuObj.parentCode == null)">
+                            <label class="col-md-2 control-label">Parent Code</label>
+
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" data-ng-model="menuObj.parentCode" upper-case maxlength="20">
+                            </div>
+                        </div>
+
+                        <label class="col-md-2 control-label">Parent url</label>
+
+                        <div class="col-md-5">
+                            <input type="text" class="form-control" data-ng-model="menuObj.parentUrl" maxlength="100">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group input-lg">
+                    <div class="col-md-12">
+                        <!--<div class="col-md-8">-->
+                        <label class="col-md-2 control-label">Menu type</label>
+
+                        <div class="col-md-3">
+                            <select  class="form-control" data-ng-model="menuObj.menuType" ng-options="item.code as item.name for item in menuTypeItems">
+                                <option value="">Select</option>
+                            </select>
+                        </div>
+                        <label class="col-md-2 control-label">Name</label>
+
+                        <div class="col-md-5">
+                            <input type="text" class="form-control" data-ng-model="menuObj.name" maxlength="50">
+                        </div>
+                        <!--</div>-->
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group input-lg">
+                    <div class="col-md-12">
+                        <!--<div class="col-md-8">-->
+                            <label class="col-md-2 control-label">Modules</label>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" data-ng-model="menuObj.modules" upper-case>
+                            </div>
+
+                        <label class="col-md-2 control-label">Description</label>
+
+                        <div class="col-md-5">
+                            <input type="text" class="form-control" data-ng-model="menuObj.description" maxlength="200">
+                        </div>
+                        <!--</div>-->
+                    </div>
+                </div>
+            </div><div class="row">
+                <div class="form-group input-lg">
+                    <div class="col-md-12">
+                        <!--<div class="col-md-8">-->
+                            <label class="col-md-2 control-label">Order</label>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control" data-ng-model="menuObj.itemOrder" maxlength="11">
+                            </div>
+
+                        <!--</div>-->
+                        <div class="col-md-1">
+                        </div>
+                        <label class="col-md-2 control-label">
+                            <input type="checkBox" data-ng-model="menuObj.mobile"> Mobile</input>
+                        </label>
+
+
+                    </div>
+                </div>
+            </div>
+            <div class="form-actions">
+                <div class="row">
+                    <div class="col-md-12 ">
+                        <div class="form-group">
+                            <div class="col-md-5"></div>
+                            <div class="col-md-7">
+                                <button class="btn blue" value="submit" data-ng-click="save(menuObj)">
+                                    Save
+                                </button>
+                                <button class="btn default" value="reset" data-ng-click="cancel()">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--row end -->
+            </div>
+        </div>
+    </form>
+</div>

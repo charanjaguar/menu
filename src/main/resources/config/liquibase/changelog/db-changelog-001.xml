@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.0.xsd">
+
+    <property name="now" value="now()" dbms="mysql,h2"/>
+    <property name="now" value="current_timestamp" dbms="postgresql"/>
+
+    <!-- JHipster core -->
+    <changeSet id="client" author="karthik">
+        <createTable tableName="CLIENT">
+            <column name="client_code" type="varchar(10)">
+                <constraints  primaryKey="true" nullable="false"/>
+            </column>
+        </createTable>
+
+        <createTable tableName="MENU">
+            <column name="code" type="VARCHAR(20)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(50)"/>
+            <column name="url" type="VARCHAR(100)"/>
+            <column name="parent_code" type="VARCHAR(20)"/>
+            <column name="menu_type" type="VARCHAR(3)"/>
+            <column name="description" type="VARCHAR(200)"/>
+            <column name="modules" type="VARCHAR(30)"></column>
+            <column name="item_order" type="INT"></column>
+        </createTable>
+        <createTable tableName="CLIENT_MENU">
+            <column name="id" type="BIGINT identity" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false" ></constraints>
+            </column>
+            <column name="client_code" type="VARCHAR(10)">
+                <constraints nullable="false"></constraints>
+            </column>
+            <column name="menu_code" type="VARCHAR(20)">
+                <constraints nullable="false"></constraints>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="CLIENT_MENU" baseColumnNames="client_code"
+                                 constraintName="fk_clientMenu_client"
+                                 referencedTableName="CLIENT"
+                                 referencedColumnNames="client_code"></addForeignKeyConstraint>
+        <addForeignKeyConstraint baseTableName="CLIENT_MENU" baseColumnNames="menu_code"
+                                 constraintName="fk_clientMenu_menu"
+                                 referencedTableName="MENU"
+                                 referencedColumnNames="code"></addForeignKeyConstraint>
+
+    </changeSet>
+
+    <changeSet id="parent_url" author="aman">
+        <addColumn tableName="MENU">
+            <column name="parent_url" type="VARCHAR(100)" />
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="mobile" author="aman">
+        <addColumn tableName="MENU">
+            <column name="mobile" type="BOOLEAN" />
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>
