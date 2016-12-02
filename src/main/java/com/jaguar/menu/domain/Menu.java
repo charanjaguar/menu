@@ -32,6 +32,7 @@ public class Menu  implements java.io.Serializable {
     private Integer itemOrder;
     private String parentUrl;
     private Boolean mobile;
+    private String hotKey;
     private Set<ClientMenu> clientMenus = new HashSet<ClientMenu>(0);
 
     public Menu() {
@@ -143,6 +144,15 @@ public class Menu  implements java.io.Serializable {
 
     public void setMobile(Boolean mobile) {
         this.mobile = mobile;
+    }
+
+    @Column(name="hot_key", length=10)
+    public String getHotKey() {
+        return hotKey;
+    }
+
+    public void setHotKey(String hotKey) {
+        this.hotKey = hotKey;
     }
 
     @OneToMany(cascade=CascadeType.ALL, fetch=FetchType.LAZY, mappedBy="menu")

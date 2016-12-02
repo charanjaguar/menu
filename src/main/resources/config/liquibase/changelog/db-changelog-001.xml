@@ -60,4 +60,10 @@
             <column name="mobile" type="BOOLEAN" />
         </addColumn>
     </changeSet>
+
+    <changeSet id="hotKey" author="aman">
+        <addColumn tableName="MENU">
+            <column name="hot_key" type="VARCHAR(10)" />
+        </addColumn>
+    </changeSet>
 </databaseChangeLog>

@@ -14,8 +14,9 @@ public class MenuDTO {
     private String modules;
     private Integer itemOrder;
     private Boolean mobile;
+    private String hotKey;
 
-    public MenuDTO(String code, String name, String url, String parentCode, String parentUrl, String menuType, String description, String modules, Integer itemOrder, Boolean mobile) {
+    public MenuDTO(String code, String name, String url, String parentCode, String parentUrl, String menuType, String description, String modules, Integer itemOrder, Boolean mobile, String hotKey) {
         this.code = code;
         this.name = name;
         this.url = url;
@@ -26,6 +27,7 @@ public class MenuDTO {
         this.modules = modules;
         this.itemOrder = itemOrder;
         this.mobile = mobile;
+        this.hotKey = hotKey;
     }
 
     public String getCode() {
@@ -106,5 +108,13 @@ public class MenuDTO {
 
     public void setMobile(Boolean mobile) {
         this.mobile = mobile;
+    }
+
+    public String getHotKey() {
+        return hotKey;
+    }
+
+    public void setHotKey(String hotKey) {
+        this.hotKey = hotKey;
     }
 }

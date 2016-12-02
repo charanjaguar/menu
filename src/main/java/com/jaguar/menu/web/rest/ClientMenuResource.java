@@ -140,7 +140,7 @@ public class ClientMenuResource {
         OutputStream stream = null;
         String query= null;
         try{
-            query = "select new com.jaguar.menu.web.rest.dto.MenuDTO(m.code,m.name,m.url,m.parentCode,m.parentUrl,m.menuType,m.description,m.modules,m.itemOrder,m.mobile)" +
+            query = "select new com.jaguar.menu.web.rest.dto.MenuDTO(m.code,m.name,m.url,m.parentCode,m.parentUrl,m.menuType,m.description,m.modules,m.itemOrder,m.mobile,m.hotKey)" +
                 " from ClientMenu c JOIN c.menu m where c.clientCode = ?1";
             List<MenuDTO> menus = em.createQuery(query).setParameter(1,clientCode).getResultList();
             if (format.equalsIgnoreCase("txt")) {
@@ -176,7 +176,7 @@ public class ClientMenuResource {
         MenuDTO menuDTO = null;
         while (iterator.hasNext()){
             menuDTO =(MenuDTO)iterator.next();
-            content = content + "insert into MENU (code,name,url,parent_code,parent_url,menu_type,description,modules,item_order,mobile) values ('"+
+            content = content + "insert into MENU (code,name,url,parent_code,parent_url,menu_type,description,modules,item_order,mobile,hot_key) values ('"+
                 menuDTO.getCode()+"','"+menuDTO.getName()+"'," +
                 ((menuDTO.getUrl() == null) ? "NULL,": "'"+menuDTO.getUrl()+"',") +
                 ((menuDTO.getParentCode() == null) ? "NULL,": "'"+menuDTO.getParentCode()+"',") +
@@ -184,8 +184,9 @@ public class ClientMenuResource {
                 ((menuDTO.getMenuType() == null) ? "NULL,": "'"+menuDTO.getMenuType()+"',") +
                 ((menuDTO.getDescription() == null) ? "NULL,": "'"+menuDTO.getDescription()+"',") +
                 ((menuDTO.getModules() == null) ? "NULL,": "'"+menuDTO.getModules()+"',") +
-                menuDTO.getItemOrder()+
-                ((menuDTO.getMobile() == null) ? "NULL,": menuDTO.getMobile()+",")+");\n";
+                menuDTO.getItemOrder() + "," +
+                ((menuDTO.getMobile() == null) ? "NULL,": menuDTO.getMobile()+",") +
+                ((menuDTO.getHotKey() == null) ? "NULL,": "'"+menuDTO.getHotKey()+"'") + ");\n";
             //System.out.println("content is***********"+content);
         }
         return content;
@@ -210,6 +211,7 @@ public class ClientMenuResource {
                 map.put("modules",menuDTO.getModules());
                 map.put("itemOrder",menuDTO.getItemOrder());
                 map.put("mobile",menuDTO.getMobile());
+                map.put("hotKey",menuDTO.getHotKey());
                 dataOutMap.add(map);
             }
 
