@@ -20,7 +20,7 @@ angular.module('menuApp')
             });
             return defer.promise;
         };
-
+        $scope.options = {copy:false};
 
         $scope.getMenuItems();
         ClientMenuService.getAll('clients').success(function (response) {
@@ -63,6 +63,7 @@ angular.module('menuApp')
         };
 
         $scope.selectByClient = function (clientCode) {
+            if ($scope.options.copy) return;
             $q.when($scope.getMenuItems()).then(function () {
                 ClientMenuService.getById('clientAttachedMenu', clientCode).then(function (response) {
                     angular.forEach(response.data, function (resultList) {
