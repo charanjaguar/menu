@@ -6,7 +6,7 @@ spring:
         active: prod
     datasource:
         dataSourceClassName: org.postgresql.ds.PGSimpleDataSource
-        url: jdbc:postgresql://192.168.2.140:5432/aadhar20apr
+        url: jdbc:postgresql://localhost:5432/menuapp
         databaseName:
         serverName:
         username: postgres
@@ -17,7 +17,7 @@ spring:
         useServerPrepStmts: true
 
     jpa:
-        database-platform: com.jaguar.nbfc.domain.util.FixedPostgreSQL82Dialect
+        database-platform: com.jaguar.menu.domain.util.FixedPostgreSQL82Dialect
         database: POSTGRESQL
         openInView: false
         show_sql: false
