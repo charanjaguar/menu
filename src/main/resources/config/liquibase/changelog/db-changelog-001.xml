@@ -66,4 +66,9 @@
             <column name="hot_key" type="VARCHAR(10)" />
         </addColumn>
     </changeSet>
+    <changeSet id="addUrlsInClientTable" author="veeraswamy">
+        <addColumn tableName="CLIENT">
+            <column name="urls" type="VARCHAR(1000)" />
+        </addColumn>
+    </changeSet>
 </databaseChangeLog>

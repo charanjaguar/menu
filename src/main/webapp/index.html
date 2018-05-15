@@ -17,6 +17,18 @@
         <!-- endbuild -->
         <!-- build:css assets/styles/main.css -->
         <link rel="stylesheet" href="assets/styles/main.css">
+        <style>
+            .myAlert-top{
+                    position: fixed;
+                    top: 5px;
+                    right: 2%;
+                    width: 20%;
+                    float: right;
+            }
+            .alert{
+                display: none;
+            }
+        </style>
         <!-- endbuild -->
     </head>
     <body ng-app="menuApp">
@@ -32,7 +44,10 @@
                 <p translate="footer">This is your footer</p>
             </div>
         </div>
-
+        <div class="myAlert-top alert alert-success">
+            <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+            Saved Successfully
+        </div>
         <!-- Google Analytics: uncomment and change UA-XXXXX-X to be your site's ID.
         <script>
             (function(b,o,i,l,e,r){b.GoogleAnalyticsObject=l;b[l]||(b[l]=
@@ -53,6 +68,7 @@
         <script src="bower_components/angular-ui-router/release/angular-ui-router.js"></script>
         <script src="bower_components/angular-resource/angular-resource.js"></script>
         <script src="bower_components/angular-cookies/angular-cookies.js"></script>
+        <script src="bower_components/angular-bootstrap/ui-bootstrap-tpls.js"></script>
         <script src="bower_components/angular-sanitize/angular-sanitize.js"></script>
         <script src="bower_components/angular-translate/angular-translate.js"></script>
         <script src="bower_components/angular-translate-storage-cookie/angular-translate-storage-cookie.js"></script>
@@ -67,6 +83,7 @@
 
 
         <!-- build:js({.tmp,src/main/webapp}) scripts/app.js -->
+        <script src="bower_components/angular-bootstrap/ui-bootstrap-tpls.min.js"></script>
         <script src="scripts/app/app.js"></script>
         <script src="scripts/app/app.constants.js"></script>
         <script src="scripts/components/auth/auth.service.js"></script>

@@ -25,6 +25,33 @@ angular.module('menuApp')
             }
         };
     })
+    .directive('upperCase', function () {
+                    return {
+                        restrict: "A",
+                        require: 'ngModel',
+                        link: function (scope, element, attr, ngModelCtrl) {
+
+                            ngModelCtrl.$parsers.push(function(inputValue) {
+
+                                if (inputValue === undefined) inputValue = '';
+                                if (inputValue !== '') {
+                                    var transformedInput = inputValue.toUpperCase();
+                                    if (transformedInput !== inputValue) {
+                                        ngModelCtrl.$setViewValue(transformedInput);
+                                        ngModelCtrl.$render();
+                                    }
+                                    return transformedInput;
+                                }else{
+                                    ngModelCtrl.$setViewValue("");
+                                    ngModelCtrl.$render();
+                                    return "";
+                                }
+                            });
+
+
+                        }
+                    };
+                })
 .directive('ngConfirmClick', [function() {
         /**
          * A generic confirmation for risky actions.

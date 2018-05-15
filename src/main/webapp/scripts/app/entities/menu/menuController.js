@@ -1,8 +1,8 @@
 'use strict';
 
 angular.module('menuApp')
-    .controller('PopupController', ['$q', '$scope', 'MenuService', '$modalInstance', 'code', 'functionality', 'items',
-    function ($q, $scope, MenuService, $modalInstance, code, functionality, items) {
+    .controller('PopupController', ['$q', '$scope', 'MenuService', '$modalInstance', 'code', 'functionality', 'items','$filter',
+    function ($q, $scope, MenuService, $modalInstance, code, functionality, items,$filter) {
     $scope.menuTypeItems = [
         {code: "MD", name: "MD"},
         {code: "MW", name: "MW"},
@@ -22,6 +22,9 @@ angular.module('menuApp')
         var defer = $q.defer();
         MenuService.getAll('menu').then(function (response) {
             $scope.menuItems = response.data;
+            angular.forEach($scope.menuItems,function(obj,index){
+                obj.id = index+1;
+            })
             if (functionality === 'add') {
                 $scope.menuObj.itemOrder = $scope.menuOrder();
             } else if (functionality === 'edit') {
@@ -66,9 +69,14 @@ angular.module('menuApp')
         return order + 1;
     };
     $scope.save = function (menuObj) {
+        var temp = $filter('filter')($scope.menuItems,{code:menuObj.code},true);
+        if(!menuObj.id && temp.length > 0){
+            alert("Already menu exist with this code");
+            return;
+        }
         MenuService.save('menu', menuObj).then(function (response) {
             if (functionality === 'add') {
-                menuObj.code = response.code;
+                menuObj.code = response.data.code;
                 items.push(menuObj);
             } else {
                 for (var i = 0; i < items.length; i++) {

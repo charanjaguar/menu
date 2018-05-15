@@ -3,7 +3,7 @@
 /* Controllers */
 
 angular.module('menuApp')
-    .controller('ClientMenuController', ['$scope', '$q', 'ClientMenuService', '$filter', function ($scope, $q, ClientMenuService, $filter) {
+    .controller('ClientMenuController', ['$scope', '$q', 'ClientMenuService', '$filter','$http', function ($scope, $q, ClientMenuService, $filter,$http) {
         $scope.downloading = false;
         var orderBy = $filter('orderBy');
         $scope.clientMenuOrderItems = function (predicate) {
@@ -27,6 +27,37 @@ angular.module('menuApp')
             $scope.clientItems = response;
         });
 
+        $scope.urlItems = []
+        $scope.clientMenuDTO = {applicationUrl : ''};
+        $scope.getItems = function(code){
+            if(code){
+                angular.forEach($scope.clientItems,function(obj){
+                    if(obj.clientCode == code){
+                        $scope.urlItems = JSON.parse(obj.urls)
+                    }
+                })
+            }else{
+                $scope.urlItems = []
+            }
+        }
+        $scope.updateToLive = function(clientMenuDTO){
+            console.log(clientMenuDTO);
+            if(confirm("Are you sure you want to update saved menu")){
+                var restPath = "app/rest/menu/importJson";
+                if(clientMenuDTO.applicationUrl.lastIndexOf("/") == clientMenuDTO.applicationUrl.length){
+                    restPath = clientMenuDTO.applicationUrl+restPath;
+                }else{
+                    restPath = clientMenuDTO.applicationUrl+"/"+restPath;
+                }
+                //if($scope.saveMenuData.length > 0){
+                    $http.post(restPath,$scope.saveMenuData).then(function(){
+                        alert("Updated to live url successfully");
+                    },function(){
+                        alert("Check updating url");
+                    })
+                //}
+            }
+        }
         $scope.reset = function () {
             $scope.clientMenuDTO = {
                 'clientCode': '',
@@ -34,11 +65,12 @@ angular.module('menuApp')
 
             };
         };
-
+        $scope.saveMenuData = [];
         $scope.downLoad = function (clientCode) {
             $scope.downloading = true;
             ClientMenuService.getById('downLoadClientMenu', clientCode + "/json").then(function (response) {
-                //console.log(response.data);
+                console.log(response.data);
+                $scope.saveMenuData = response.data;
                 //$scope.downloading = false;
             });
             ClientMenuService.getById('downLoadClientMenu', clientCode + "/txt").then(function (response) {
@@ -56,7 +88,7 @@ angular.module('menuApp')
             });
             $scope.clientMenuDTO.menuCodes = $scope.menuCodes;
             ClientMenuService.save('clientMenu', $scope.clientMenuDTO).then(function (response) {
-                window.alert("Saved!");
+                alert("Menu saved successfully");
                 $scope.downLoad($scope.clientMenuDTO.clientCode);
                 //$scope.getMenuItems();
             });
@@ -78,6 +110,7 @@ angular.module('menuApp')
             });
 
         };
+
         $scope.filteredViewRight = function (item) {
             if (item.menuCode) {
                 $scope.hasParentChecked(item);
