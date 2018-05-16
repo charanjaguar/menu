@@ -53,7 +53,7 @@ angular.module('menuApp')
                     $http.post(restPath,$scope.saveMenuData).then(function(){
                         alert("Updated to live url successfully");
                     },function(){
-                        alert("Check updating url");
+                        alert("Error : Check updating url");
                     })
                 //}
             }
@@ -91,6 +91,8 @@ angular.module('menuApp')
                 alert("Menu saved successfully");
                 $scope.downLoad($scope.clientMenuDTO.clientCode);
                 //$scope.getMenuItems();
+            },function(){
+                alert("Error : while saving menu");
             });
         };
 
