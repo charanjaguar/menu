@@ -6,7 +6,7 @@ spring:
         active: prod
     datasource:
         dataSourceClassName: org.postgresql.ds.PGSimpleDataSource
-        url: jdbc:postgresql://localhost:5432/menuapp
+        url: jdbc:postgresql://localhost:5432/menu
         databaseName:
         serverName:
         username: postgres
@@ -29,6 +29,8 @@ spring:
             hibernate.cache.use_second_level_cache: false
             hibernate.cache.use_query_cache: false
             hibernate.generate_statistics: false
+    jmx:
+        default-domain: menu
 
 
     mail:
@@ -39,7 +41,7 @@ spring:
         cache: true
 
 metrics:
-    jmx.enabled: true
+    jmx.enabled: false
     spark:
         enabled: false
         host: localhost
