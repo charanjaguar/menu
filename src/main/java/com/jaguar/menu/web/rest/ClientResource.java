@@ -47,7 +47,7 @@ public class ClientResource {
     @Timed
     public List<Client> getAll() {
         log.debug("REST request to get all Clients");
-        return clientRepository.findAll();
+        return clientRepository.findAllByOrderByClientCodeAsc();
     }
 
     /**
