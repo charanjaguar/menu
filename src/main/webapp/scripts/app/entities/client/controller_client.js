@@ -63,6 +63,7 @@ angular.module('menuApp')
         $scope.edit = function(obj,index){
             $scope.client = angular.copy(obj);
             $scope.urlsList = obj.urls;
+            //$scope.urlsObj = {code:"APP"};
             $('#saveClientModal').modal('show');
         }
         $scope.remove = function(obj){
@@ -91,4 +92,15 @@ angular.module('menuApp')
             $scope.urlsObj = {code:"APP"};
             $scope.urlsList = [];
         };
+
+
+        $scope.updateUrl = function(code){
+            $scope.urlsObj.url ='';
+            angular.forEach($scope.urlsList,function(obj){
+                if(obj.code == code){
+                    $scope.urlsObj.url = obj.url;
+                }
+            })
+        }
+
     }]);

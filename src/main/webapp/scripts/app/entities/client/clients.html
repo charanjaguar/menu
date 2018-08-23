@@ -46,7 +46,7 @@
                         <div class="form-group">
                             <!--<label class="col-md-12">Urls</label>-->
                             <div class="col-md-3">
-                                <select class="form-control" ng-model="urlsObj.code" required>
+                                <select class="form-control" ng-model="urlsObj.code" required ng-change="updateUrl(urlsObj.code)">
                                     <option data-ng-repeat="item in appTypes" value="{{item.code}}">{{item.name}}</option>
                                 </select>
                             </div>
@@ -58,6 +58,11 @@
                                 <button type="button" class="btn btn-primary" ng-click="add(urlsObj)" data-ng-disabled="!urlsObj.code || !urlsObj.url">
                                      <span class="glyphicon glyphicon-plus"></span>
                                 </button>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="col-md-3">
+                                <input type="checkBox" data-ng-model="client.inactive"> In-Active</input>
                             </div>
                         </div>
                     </div>
@@ -80,20 +85,29 @@
                 <tr>
                     <th>Client</th>
                     <th>Urls</th>
+                    <th>In-active</th>
+                    <th>Inactive On</th>
                     <th></th>
                 </tr>
             </thead>
             <tbody>
                 <tr ng-repeat="client in clients">
-                    <td>{{client.clientCode}}</td>
-                    <td>
+                    <td width="100px;">{{client.clientCode}}</td>
+                    <td width="250px;">
                         <div class="col-md-12" data-ng-repeat="item in client.urls">
-                            <div class="col-md-6">{{item.code}}</div>
-                            <div class="col-md-6">{{item.url}}</div>
+                            <div class="col-md-4">{{item.code}}</div>
+                            <div class="col-md-8">{{item.url}}</div>
                         </div>
                     </td>
+                    <td width="100px;">
+                        <span class="dim" ng-if="client.inactive"><span class="glyphicon glyphicon-ok"></span></span>
+                        <span class="dim" ng-if="!client.inactive"><span class="glyphicon glyphicon-remove"></span></span>
+                    </td>
+                    <td width="70px;">
+                        <span> {{client.inactiveOn |  date:'dd/MM/yy @h:mma'}} </span>
+                    </td>
 
-                    <td>
+                    <td width="190px;">
                         <button type="submit"
                                 ng-click="edit(client)"
                                 class="btn btn-primary">

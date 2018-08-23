@@ -16,5 +16,19 @@ angular.module('menuApp')
                         controller: 'ClientController'
                     }
                 }
+            })
+            .state('clientUsers', {
+                parent: 'entity',
+                url: '/clientUsers',
+                data: {
+                    roles: [],
+                    pageTitle: '"Client Users"'
+                },
+                views: {
+                    'content@': {
+                        templateUrl: 'scripts/app/entities/client/clientUsers.html',
+                        controller: 'clientUsersController'
+                    }
+                }
             });
     });

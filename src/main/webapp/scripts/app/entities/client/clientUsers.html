@@ -1,0 +1,81 @@
+<div>
+
+    <h2>Client Users</h2>
+    <div class="table-responsive">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-11">
+
+                </div>
+                <div class="col-md-1">
+                    <button class="btn btn-success" ng-click="getAll()" ng-disabled="clients.length <= 0">
+                        Get All
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="col-md-2">
+                    <select class="form-control" data-ng-model="item.client">
+                        <option style="font-weight:bold;" value=""><b>-select client-</b></option>
+                        <option style="font-weight:bold;" data-ng-repeat="client in clients" value="{{client.clientCode}}"><b>{{client.clientCode}}</b></option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" ng-disabled="!item.client"
+                            ng-click="get(item.client)"
+                            class="btn btn-primary">
+                        Get
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <table class="table table-striped" ng-if="1 != 1">
+            <thead>
+            <tr>
+                <th>Client</th>
+                <th>Urls</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="client in clients">
+                <td>{{client.clientCode}}</td>
+                <td>
+                    <div class="col-md-12" data-ng-repeat="item in client.urls">
+                        <div class="col-md-6">{{item.code}}</div>
+                        <div class="col-md-6">{{item.url}}</div>
+                    </div>
+                </td>
+                <td>
+                    <button type="submit" ng-if="client.hasAppServer"
+                            ng-click="get(client)"
+                            class="btn btn-primary">
+                         Get
+                    </button>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Client</th>
+                <th>Users</th>
+                <th>No Of Active Users</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr ng-repeat="clientUser in clientUserList">
+                <td>{{clientUser.clientCode}}</td>
+                <td>
+                    {{clientUser.users}}
+                </td>
+                <td>
+                    {{clientUser.usersCount}}
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
