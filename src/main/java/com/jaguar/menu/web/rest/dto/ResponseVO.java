@@ -1,27 +1,21 @@
 package com.jaguar.menu.web.rest.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.io.Serializable;
 
 /**
  * Created by aman on 04/10/15.
  */
+@Setter
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public class ResponseVO implements Serializable {
     private String displayMessage;
     private String code;
-
-    public String getDisplayMessage() {
-        return displayMessage;
-    }
-
-    public void setDisplayMessage(String displayMessage) {
-        this.displayMessage = displayMessage;
-    }
-
-    public String getCode() {
-        return code;
-    }
-
-    public void setCode(String code) {
-        this.code = code;
-    }
+    private Long id;
 }

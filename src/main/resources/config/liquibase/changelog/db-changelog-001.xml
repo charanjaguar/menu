@@ -71,4 +71,22 @@
             <column name="urls" type="VARCHAR(1000)" />
         </addColumn>
     </changeSet>
+
+    <changeSet id="createClientUsersTable" author="veeraswamy">
+        <createTable tableName="CLIENT_USERS">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" unique="true" nullable="false"/>
+            </column>
+            <column name="client_code" type="VARCHAR(10)">
+                <constraints nullable="false"></constraints>
+            </column>
+            <column name="date" type="date"/>
+            <column name="users_count" type="int"/>
+            <column name="users" type="text"/>
+        </createTable>
+        <addColumn tableName="CLIENT">
+            <column name="inactive" type="Boolean" valueBoolean="false"/>
+            <column name="inactive_on" type="timestamp"/>
+        </addColumn>
+    </changeSet>
 </databaseChangeLog>
