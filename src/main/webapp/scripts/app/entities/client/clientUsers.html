@@ -60,19 +60,27 @@
         <table class="table table-striped">
             <thead>
             <tr>
-                <th>Client</th>
-                <th>Users</th>
-                <th>No Of Active Users</th>
+                <th width="15%">Client</th>
+                <th width="40%">Users</th>
+                <th width="15%">No Of Active Users</th>
+                <th width="15%">Loan Amount</th>
+                <th width="15%">Instalment Amount</th>
             </tr>
             </thead>
             <tbody>
             <tr ng-repeat="clientUser in clientUserList">
                 <td>{{clientUser.clientCode}}</td>
                 <td>
-                    {{clientUser.users}}
+                    <p>{{clientUser.users}}</p>
                 </td>
                 <td>
                     {{clientUser.usersCount}}
+                </td>
+                <td>
+                    {{clientUser.balanceLoan | currency}}
+                </td>
+                <td>
+                    {{clientUser.balanceInstalment | currency}}
                 </td>
             </tr>
             </tbody>

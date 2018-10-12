@@ -42,7 +42,8 @@ angular.module('menuApp')
                             $http.get(url).then(function (response) {
                                 var clientUserList = response.data.object;
                                 $scope.clientUserList = [];
-                                var sendobj = {'users':clientUserList.users,'usersCount':clientUserList.count,'clientCode':obj1.clientCode,'date':new Date()};
+                                var sendobj = {'users':clientUserList.users,'usersCount':clientUserList.count,'clientCode':obj1.clientCode,'date':new Date(),
+                                    'balanceLoan':clientUserList.balanceLoan,'balanceInstalment':clientUserList.balanceInstalment};
                                 $http.post('app/rest/clientUsers', sendobj, {
                                     headers: {
                                         "Content-type": "application/json"
@@ -71,7 +72,8 @@ angular.module('menuApp')
                         var url = tempobj.url +  '/app/rest/mobile/user/getActiveUsers';
                         $http.get(url).then(function (response) {
                             var clientUserList = response.data.object;
-                            var sendobj = {'users':clientUserList.users,'usersCount':clientUserList.count,'clientCode':obj1.clientCode,'date':new Date()};
+                            var sendobj = {'users':clientUserList.users,'usersCount':clientUserList.count,'clientCode':obj1.clientCode,'date':new Date(),
+                                'balanceLoan':clientUserList.balanceLoan,'balanceInstalment':clientUserList.balanceInstalment};
                             $http.post('app/rest/clientUsers', sendobj, {
                                 headers: {
                                     "Content-type": "application/json"

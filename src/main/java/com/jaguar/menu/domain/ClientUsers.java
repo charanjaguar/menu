@@ -7,6 +7,7 @@ import lombok.Setter;
 
 import javax.persistence.*;
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
 
 @Entity
@@ -34,4 +35,10 @@ public class ClientUsers implements Serializable {
 
     @Column(name = "users")
     private String users;
+
+    @Column(name = "balance_loan", precision = 15,scale = 2)
+    private BigDecimal balanceLoan;
+
+    @Column(name = "balance_instalment", precision = 15, scale = 2)
+    private BigDecimal balanceInstalment;
 }

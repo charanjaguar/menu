@@ -20,8 +20,8 @@
                         <button value="Save" class="btn btn-primary" data-ng-disabled="(clientMenuDTO.clientCode == null)" ng-click="save()">Save</button>
                         <button value="Reset" class="btn default" ng-click="getMenuItems()" data-ng-disabled="(clientMenuDTO.clientCode == null)">Reset</button>
                         <!--<button value="Reset" class="btn blue" ng-click="downLoad(clientMenuDTO.clientCode)" data-ng-disabled="(clientMenuDTO.clientCode == null)">Download</button>-->
-                        <a class="btn blue" value="Download" href="/ClientMenu.json" download="clientMenu.json" data-ng-disabled="(clientMenuDTO.clientCode == null || downloading)">ClientMenu.json</a>
-                        <a class="btn blue" value="Download" href="/ClientMenu.txt" download="clientMenu.txt" data-ng-disabled="(clientMenuDTO.clientCode == null || downloading)">ClientMenu.txt</a>
+                        <a class="btn blue" value="Download" href="/menu/ClientMenu.json" download="clientMenu.json" data-ng-disabled="(clientMenuDTO.clientCode == null || downloading)">ClientMenu.json</a>
+                        <a class="btn blue" value="Download" href="/menu/ClientMenu.txt" download="clientMenu.txt" data-ng-disabled="(clientMenuDTO.clientCode == null || downloading)">ClientMenu.txt</a>
                     </div>
                 </div>
                 <div class="col-md-12" data-ng-if="clientMenuDTO.clientCode">

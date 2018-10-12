@@ -89,4 +89,10 @@
             <column name="inactive_on" type="timestamp"/>
         </addColumn>
     </changeSet>
+    <changeSet id="addBalanceFieldsInClientUserTable" author="nagesh">
+        <addColumn tableName="CLIENT_USERS">
+            <column name="balance_loan" type="decimal(15,2)"/>
+            <column name="balance_instalment" type="decimal(15,2)"/>
+        </addColumn>
+    </changeSet>
 </databaseChangeLog>
