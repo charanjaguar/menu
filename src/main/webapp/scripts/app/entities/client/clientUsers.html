@@ -57,33 +57,36 @@
             </tr>
             </tbody>
         </table>
-        <table class="table table-striped">
-            <thead>
-            <tr>
-                <th width="15%">Client</th>
-                <th width="40%">Users</th>
-                <th width="15%">No Of Active Users</th>
-                <th width="15%">Loan Amount</th>
-                <th width="15%">Instalment Amount</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr ng-repeat="clientUser in clientUserList">
-                <td>{{clientUser.clientCode}}</td>
-                <td>
-                    <p>{{clientUser.users}}</p>
-                </td>
-                <td>
-                    {{clientUser.usersCount}}
-                </td>
-                <td>
-                    {{clientUser.balanceLoan | currency}}
-                </td>
-                <td>
-                    {{clientUser.balanceInstalment | currency}}
-                </td>
-            </tr>
-            </tbody>
-        </table>
+        <div class="col-md-12">
+            <table class="table table-striped" width="100%">
+                <thead>
+                <tr>
+                    <th width="15%">Client</th>
+                    <th width="30%">Users</th>
+                    <th width="25%">No Of Active Users</th>
+                    <th width="15%">Loan Amount</th>
+                    <th width="15%">Instalment Amount</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr ng-repeat="clientUser in clientUserList">
+                    <td>{{clientUser.clientCode}}</td>
+                    <td style="word-break: break-word;">
+                        <p>{{clientUser.users}}</p>
+                    </td>
+                    <td>
+                        {{clientUser.usersCount}}
+                    </td>
+                    <td>
+                        {{clientUser.balanceLoan | currency:"₹":0}}
+                    </td>
+                    <td>
+                        {{clientUser.balanceInstalment | currency:"₹":0}}
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
     </div>
 </div>

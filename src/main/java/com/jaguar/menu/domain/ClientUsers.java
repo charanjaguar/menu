@@ -33,7 +33,7 @@ public class ClientUsers implements Serializable {
     @Column(name = "users_count")
     private Integer usersCount;
 
-    @Column(name = "users")
+    @Column(name = "users", columnDefinition="clob")
     private String users;
 
     @Column(name = "balance_loan", precision = 15,scale = 2)
