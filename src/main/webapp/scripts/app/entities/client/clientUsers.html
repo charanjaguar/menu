@@ -66,8 +66,9 @@
                     <th>Loan Amount</th>
                     <th>Instalment Amount</th>
                     <th>Total</th>
-                    <th>Users</th>
                     <th>No Of Active Users</th>
+                    <th>Users</th>
+
                 </tr>
                 </thead>
                 <tbody>
@@ -83,12 +84,13 @@
                     <td>
                         {{(clientUser.balanceLoan + clientUser.balanceInstalment) | currency}}
                     </td>
-                    <td style="word-break: break-word;">
-                        <p>{{clientUser.users}}</p>
-                    </td>
                     <td>
                         {{clientUser.usersCount}}
                     </td>
+                    <td style="word-break: break-word;">
+                        <p>{{clientUser.users}}</p>
+                    </td>
+
 
                 </tr>
                 </tbody>
