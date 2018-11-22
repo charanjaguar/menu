@@ -101,5 +101,49 @@ angular.module('menuApp')
         }
         $scope.getClientUsers();
 
+        $scope.inactiveUsers = function(){
+            var clientItem = $filter('filter')($scope.clients,{clientCode:$scope.selectedClient.clientCode},true);
+            var tempList = [];
+            angular.forEach($scope.selectedClient.deActivateList.split(","),function(obj){
+                if(obj){
+                    tempList.push(obj.trim());
+                }
+            })
+            var url = $scope.selectedClient.selectedUrl +  '/app/rest/mobile/user/inActive';
+            $http.post(url,{usersList:"'"+tempList.join("','")+"'"}).then(function (response) {
+                alert("Deactivated successfully");
+                $("#saveClientModal").modal('hide');
+            },function(){
+                alert("Error while deactivate");
+            })
+        }
+        $scope.selectedClient = {};
+        $scope.deactivateModal = function(){
+            $scope.selectedClient = {};
+            var clientItem = $filter('filter')($scope.clients,{clientCode:$scope.item.client},true);
+            $scope.selectedClient = angular.copy(clientItem[0]);
+            $("#saveClientModal").modal('show');
+        }
+        $scope.getLatestData = function(){
+            var baseurl = $scope.selectedClient.selectedUrl + '/app/rest/';
+            //baseurl =  '192.168.2.8:8082//app/rest/';
+            //var val = obj1 + '/app/rest/';
+            var url = baseurl +  'mobile/user/getActiveUsers';
+            $http.get(url).then(function (response) {
+                var clientUserList = response.data.object;
+                var sendobj = {'users':clientUserList.users,'usersCount':clientUserList.count,'clientCode':$scope.selectedClient.clientCode,'date':new Date(),
+                    'balanceLoan':clientUserList.balanceLoan,'balanceInstalment':clientUserList.balanceInstalment};
+                $http.post('app/rest/clientUsers', sendobj, {
+                    headers: {
+                        "Content-type": "application/json"
+                    }
+                }).then(function(response1) {
+                    $scope.selectedClient.currentExistingList = clientUserList.users;
+                    $scope.getClientUsers();
+                }, function(response2) {
+                    alert("error", "Error", response2.data.displayMessage)
+                });
+            })
 
+        }
     }]);
