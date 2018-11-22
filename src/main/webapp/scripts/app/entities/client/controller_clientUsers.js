@@ -49,7 +49,7 @@ angular.module('menuApp')
                                         "Content-type": "application/json"
                                     }
                                 }).then(function(response1) {
-                                    toaster.pop('success', "", response1.data.displayMessage, 1000, '');
+                                    alert("Successfully done");
                                     $scope.getClientUsers();
                                 }, function(response2) {
                                     alert("error", "Error", response2.data.displayMessage)
@@ -79,9 +79,11 @@ angular.module('menuApp')
                                     "Content-type": "application/json"
                                 }
                             }).then(function(response1) {
-                                alert(response1.data.displayMessage);
-                                if(count==$scope.clients.length)
+                                if(obj1.clientCode == $scope.clients[$scope.clients.length -1].clientCode){
+                                    alert(response1.data.displayMessage);
                                     $scope.getClientUsers();
+
+                                }
                             }, function(response2) {
                                 alert(response2.data.displayMessage);
                             });
@@ -94,6 +96,7 @@ angular.module('menuApp')
         $scope.getClientUsers = function(){
             $http.get('app/rest/clientUsers').then(function (response){
                 $scope.clientUserList = angular.copy(response.data);
+                $scope.clientUserList = $filter("orderBy")($scope.clientUserList,'id',true);
             })
         }
         $scope.getClientUsers();

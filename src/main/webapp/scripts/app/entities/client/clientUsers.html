@@ -61,28 +61,35 @@
             <table class="table table-striped" width="100%">
                 <thead>
                 <tr>
-                    <th width="15%">Client</th>
-                    <th width="30%">Users</th>
-                    <th width="25%">No Of Active Users</th>
-                    <th width="15%">Loan Amount</th>
-                    <th width="15%">Instalment Amount</th>
+                    <th>Client</th>
+                    <th>Action On</th>
+                    <th>Loan Amount</th>
+                    <th>Instalment Amount</th>
+                    <th>Total</th>
+                    <th>Users</th>
+                    <th>No Of Active Users</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr ng-repeat="clientUser in clientUserList">
                     <td>{{clientUser.clientCode}}</td>
+                    <td>{{clientUser.date |  date:'dd/MM/yyyy'}} </td>
+                    <td>
+                        {{clientUser.balanceLoan | currency}}
+                    </td>
+                    <td>
+                        {{clientUser.balanceInstalment | currency}}
+                    </td>
+                    <td>
+                        {{(clientUser.balanceLoan + clientUser.balanceInstalment) | currency}}
+                    </td>
                     <td style="word-break: break-word;">
                         <p>{{clientUser.users}}</p>
                     </td>
                     <td>
                         {{clientUser.usersCount}}
                     </td>
-                    <td>
-                        {{clientUser.balanceLoan | currency:"₹":0}}
-                    </td>
-                    <td>
-                        {{clientUser.balanceInstalment | currency:"₹":0}}
-                    </td>
+
                 </tr>
                 </tbody>
             </table>
